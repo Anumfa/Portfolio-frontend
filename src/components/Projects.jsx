@@ -1,0 +1,85 @@
+import React, { useState, useEffect } from 'react';
+
+const Projects = () => {
+    const [projects, setProjects] = useState([
+        {
+            _id: "1",
+            title: "CareerGlow",
+            description: "CareerGlow is a MERN stack job portal where job seekers upload resumes and find jobs, employers and companies post jobs, and admins manage users, companies, and listings with approve, pending, decline, and delete features using MongoDB.",
+            image: "images/career_glow.png",
+            liveUrl: "https://career-glow-fronted.vercel.app/",
+            githubUrl: "https://github.com/Anumfa/CareerGlow-Fronted"
+        },
+        {
+            _id: "2",
+            title: "Brew UI",
+            description: "Brew UI is a modern, responsive coffee shop frontend website featuring a clean UI, smooth navigation, interactive sections, and a premium user experience. Built to showcase modern frontend design without backend functionality.",
+            image: "images/brew_ui.png",
+            liveUrl: "https://brew-ui-pi.vercel.app/",
+            githubUrl: "https://github.com/Anumfa/brew-ui"
+        },
+        {
+            _id: "3",
+            title: "Portfolio",
+            description: "A modern frontend portfolio website featuring responsive design, project showcase, skills section, experience timeline, and contact page. Built to present professional work with a clean UI, smooth interactions, and an optimized user experience across all devices.",
+            image: "images/portfolio_anum.png",
+            liveUrl: "https://a-portfolio-fontend.vercel.app/",
+            githubUrl: "https://github.com/Anumfa/APortfolioFontend"
+        },
+        {
+            _id: "4",
+            title: "Eco-Vibe",
+            description: "A modern and responsive e-commerce website featuring product listings, shopping cart, checkout, and a debit card payment interface. The project includes a secure admin panel with sign-in and sign-up functionality, order management, and user access control using static data. Built with a clean UI and responsive design to demonstrate core e-commerce features and dashboard functionality.",
+            image: "images/eco-vibe.png",
+            liveUrl: "https://e-commerce-frontend-alpha-ashen.vercel.app/",
+            githubUrl: "https://github.com/Anumfa/E-commerce-frontend"
+        }
+    ]);
+
+    useEffect(() => {
+        fetch('/api/projects')
+            .then(res => res.json())
+            .then(data => {
+                if (Array.isArray(data) && data.length > 0) {
+                    setProjects(data);
+                }
+            })
+            .catch(err => console.log('Using default projects fallback:', err));
+    }, []);
+
+    return (
+        <section className="projects" id="projects">
+            <h2 className="heading">
+                My <span>Projects</span>
+            </h2>
+
+            <div className="projects-container">
+                {projects.map((project, idx) => (
+                    <div className="project-card" key={project._id || idx}>
+                        <div className="project-img">
+                            <img src={project.image.startsWith('/') ? project.image : `/${project.image}`} alt={project.title} />
+                            <div className="project-links">
+                                {project.liveUrl && (
+                                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" title="View Live">
+                                        <i className="bx bx-link-external"></i>
+                                    </a>
+                                )}
+                                {project.githubUrl && (
+                                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" title="Source Code">
+                                        <i className="bx bxl-github"></i>
+                                    </a>
+                                )}
+                            </div>
+                        </div>
+                        <div className="project-content">
+                            <h3>{project.title}</h3>
+                            <p>{project.description}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </section>
+    );
+};
+
+export default Projects;
