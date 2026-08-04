@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 
 const Journey = () => {
     const [journeyData, setJourneyData] = useState({
@@ -89,7 +90,7 @@ const Journey = () => {
     }, [selectedCert]);
 
     useEffect(() => {
-        fetch('/api/education')
+        fetch(apiUrl('/api/education'))
             .then(res => res.json())
             .then(data => {
                 if (data && (data.education || data.experience)) {

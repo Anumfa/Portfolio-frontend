@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 
 const Projects = () => {
     const [projects, setProjects] = useState([
@@ -37,7 +38,7 @@ const Projects = () => {
     ]);
 
     useEffect(() => {
-        fetch('/api/projects')
+        fetch(apiUrl('/api/projects'))
             .then(res => res.json())
             .then(data => {
                 if (Array.isArray(data) && data.length > 0) {

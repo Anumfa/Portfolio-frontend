@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { apiUrl } from '../config/api';
 
 const Skills = () => {
     const [skillsData, setSkillsData] = useState({
@@ -35,7 +36,7 @@ const Skills = () => {
     });
 
     useEffect(() => {
-        fetch('/api/skills')
+        fetch(apiUrl('/api/skills'))
             .then(res => res.json())
             .then(data => {
                 if (data && (data.coding || data.professional)) {
