@@ -34,6 +34,22 @@ const Projects = () => {
             image: "images/eco-vibe.png",
             liveUrl: "https://e-commerce-frontend-alpha-ashen.vercel.app/",
             githubUrl: "https://github.com/Anumfa/E-commerce-frontend"
+        },
+        {
+            _id: "5",
+            title: "School System",
+            description: "A full-stack MERN school management system designed to streamline school operations with dedicated Admin, Teacher, and Student portals. The system includes student admissions, user management, academic administration, and role-based access for an organized and efficient school experience.",
+            image: "images/school-system.svg",
+            liveUrl: "https://school-system-frontend-beta.vercel.app/",
+            githubUrl: "https://github.com/Anumfa/SchoolSystem-frontend"
+        },
+        {
+            _id: "6",
+            title: "Daily Qawat-e-Qaum",
+            description: "A full-stack MERN newspaper platform featuring Urdu and English news content with translation support. The website includes an admin panel for managing news and content, providing a clean, responsive, and user-friendly experience for readers to browse the latest news and updates.",
+            image: "images/newspaper.png",
+            liveUrl: "https://newspaper-frontend-taupe.vercel.app/",
+            githubUrl: "https://github.com/Anumfa/Newspaper-frontend-"
         }
     ]);
 
