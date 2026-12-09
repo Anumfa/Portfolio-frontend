@@ -1,8 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { apiUrl } from '../config/api';
 
+const velmora = {
+    _id: "velmora",
+    title: "Velmora",
+    description: "Developed a full-stack mobile application using React Native, seamlessly integrating a dynamic frontend with robust backend functionality. Implemented user authentication, login and registration, an interactive chatbot, a dedicated user dashboard, and a comprehensive admin panel. Demonstrates strong expertise in frontend-backend integration, data management, scalable application architecture, and responsive UI/UX development.",
+    image: "images/velmora.png",
+    liveUrl: "https://expo.dev/accounts/anumfatima/projects/ecommerce/builds/2e92c8fb-a866-4de7-b019-b982a0b72686"
+};
+
+const uhClothings = {
+    _id: "uh-clothings",
+    title: "UH Clothings",
+    description: "Architected, developed, and deployed UH Clothings, a full-stack e-commerce platform powered by the MERN stack (MongoDB, Express.js, React.js, and Node.js). Leveraging RESTful APIs, dynamic database integration, and modern responsive UI/UX, the platform is engineered for scalability, performance, and a seamless shopping experience.",
+    image: "images/uh-clothings.png",
+    liveUrl: "https://www.uhclothings.com/"
+};
+
 const Projects = () => {
     const [projects, setProjects] = useState([
+        uhClothings,
+        velmora,
         {
             _id: "1",
             title: "CareerGlow",
@@ -58,7 +76,16 @@ const Projects = () => {
             .then(res => res.json())
             .then(data => {
                 if (Array.isArray(data) && data.length > 0) {
-                    setProjects(data);
+                    const uhClothingsEntry = data.find(project => project.title === uhClothings.title) ?? uhClothings;
+                    const velmoraEntry = data.find(project => project.title === velmora.title) ?? velmora;
+                    const otherProjects = data.filter(project =>
+                        project.title !== uhClothings.title && project.title !== velmora.title
+                    );
+                    setProjects([
+                        { ...uhClothingsEntry, description: uhClothings.description },
+                        velmoraEntry,
+                        ...otherProjects
+                    ]);
                 }
             })
             .catch(err => console.log('Using default projects fallback:', err));
@@ -74,7 +101,11 @@ const Projects = () => {
                 {projects.map((project, idx) => (
                     <div className="project-card" key={project._id || idx}>
                         <div className="project-img">
-                            <img src={project.image.startsWith('/') ? project.image : `/${project.image}`} alt={project.title} />
+                            <img
+                                className={project.title === velmora.title ? 'project-img-portrait' : undefined}
+                                src={project.image.startsWith('/') ? project.image : `/${project.image}`}
+                                alt={project.title}
+                            />
                             <div className="project-links">
                                 {project.liveUrl && (
                                     <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" title="View Live">

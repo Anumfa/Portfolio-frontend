@@ -11,10 +11,10 @@ const Journey = () => {
                 description: "Pursuing a comprehensive 3-Year Diploma in Software Engineering at Aptech, covering full-stack web development, software design principles, databases, and modern programming technologies including MERN Stack, PHP, and SQL."
             },
             {
-                year: "Result Awaited",
+                year: "Completed",
                 title: "Associate Degree in Science, Part II",
                 subtitle: "Nawabshah Board",
-                description: "Completed Associate Degree in Science Part II with focus on science and technology subjects. Result awaited from Nawabshah Board."
+                description: "Completed Associate Degree in Science Part II with focus on science and technology subjects."
             },
             {
                 year: "Completed",
@@ -94,7 +94,18 @@ const Journey = () => {
             .then(res => res.json())
             .then(data => {
                 if (data && (data.education || data.experience)) {
-                    setJourneyData(data);
+                    setJourneyData({
+                        ...data,
+                        education: data.education?.map(item =>
+                            item.title === "Associate Degree in Science, Part II"
+                                ? {
+                                    ...item,
+                                    year: "Completed",
+                                    description: item.description?.replace(" Result awaited from Nawabshah Board.", "")
+                                }
+                                : item
+                        )
+                    });
                 }
             })
             .catch(err => console.log('Using default education data fallback:', err));

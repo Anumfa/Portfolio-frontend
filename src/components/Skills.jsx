@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { apiUrl } from '../config/api';
 
+const reactNativeSkill = { name: "React Native", percentage: 75 };
+
 const Skills = () => {
     const [skillsData, setSkillsData] = useState({
         coding: [
@@ -8,6 +10,7 @@ const Skills = () => {
             { name: "JavaScript", percentage: 88 },
             { name: "TypeScript", percentage: 75 },
             { name: "React.js", percentage: 85 },
+            reactNativeSkill,
             { name: "Bootstrap", percentage: 88 },
             { name: "MERN Stack", percentage: 82 },
             { name: "Node.js", percentage: 82 },
@@ -40,7 +43,13 @@ const Skills = () => {
             .then(res => res.json())
             .then(data => {
                 if (data && (data.coding || data.professional)) {
-                    setSkillsData(data);
+                    const coding = data.coding ?? [];
+                    setSkillsData({
+                        ...data,
+                        coding: coding.some(skill => skill.name === reactNativeSkill.name)
+                            ? coding
+                            : [...coding, reactNativeSkill]
+                    });
                 }
             })
             .catch(err => console.log('Using default skills fallback:', err));

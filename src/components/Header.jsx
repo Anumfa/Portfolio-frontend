@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 
+const resumeUrl = '/resume/Anum_Fatima_CV.pdf';
+
 const Header = ({ activeSection, currentTheme, onThemeChange }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
@@ -111,13 +113,24 @@ const Header = ({ activeSection, currentTheme, onThemeChange }) => {
                     Contact
                 </a>
                 <a
-                    href="/resume/Anum_Fatima_CV.pdf"
-                    download="Anum_Fatima_CV.pdf"
+                    href={resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="resume-nav-btn"
                     onClick={() => setIsMenuOpen(false)}
-                    title="Download Resume"
+                    title="Open resume PDF in a new tab"
                 >
-                    <i className="bx bxs-download"></i> Resume
+                    <i className="bx bx-file" aria-hidden="true"></i> Resume
+                </a>
+                <a
+                    href={resumeUrl}
+                    download="Anum_Fatima_CV.pdf"
+                    className="resume-nav-btn resume-nav-download"
+                    onClick={() => setIsMenuOpen(false)}
+                    title="Download Resume"
+                    aria-label="Download resume PDF"
+                >
+                    <i className="bx bxs-download" aria-hidden="true"></i>
                 </a>
             </nav>
         </header>

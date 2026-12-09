@@ -133,6 +133,11 @@ section, .header, .footer, .about, .education, .skills, .contact, .projects, .ed
     transform: translateY(-2px);
 }
 
+.navbar a.resume-nav-download {
+    margin-left: .5rem;
+    padding-inline: 1rem;
+}
+
 #menu-icon {
     position: relative;
     font-size: 3.6rem;
@@ -620,6 +625,10 @@ span {
     transition: transform 0.5s ease;
 }
 
+.project-img img.project-img-portrait {
+    object-fit: contain;
+}
+
 .project-card:hover .project-img img {
     transform: scale(1.05);
 }
@@ -673,6 +682,7 @@ span {
 .project-content p {
     font-size: 1.5rem;
     line-height: 1.5;
+    white-space: pre-line;
 }
 
 /* Contact Section */
@@ -1059,6 +1069,10 @@ span {
         margin: 3rem 0 1rem;
         padding: 1.2rem 2rem;
         font-size: 1.8rem;
+    }
+
+    .navbar a.resume-nav-download {
+        margin-left: .5rem;
     }
 
     .home {

@@ -21,10 +21,10 @@ const Home = () => {
                     Hi, I'm <span>Anum Fatima</span>
                 </h1>
                 <div className="text-animate">
-                    <h3>MERN Stack / Full-Stack Web Developer</h3>
+                    <h3>MERN Stack / Full-Stack Web &amp; App Developer</h3>
                 </div>
                 <p>
-                    Fresh BSCS graduate and MERN Stack Developer with hands-on experience in React.js, Node.js, Express.js, MongoDB, PHP, and SQL. Completed a Full Stack Web Development internship at Enischyo, building responsive, user-friendly web applications with REST APIs, authentication, and CRUD functionality.
+                    Fresh BSCS graduate and MERN Stack Web &amp; App Developer with hands-on experience in React.js, React Native, Node.js, Express.js, MongoDB, PHP, and SQL. Completed a Full Stack Web Development internship at Enischyo, building responsive, user-friendly web applications with REST APIs, authentication, and CRUD functionality.
                     <br /><br />
                     Passionate about clean code, modern development workflows, and continuous skill growth through real-world projects.
                 </p>
