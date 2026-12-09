@@ -6,7 +6,7 @@ const velmora = {
     title: "Velmora",
     description: "Developed a full-stack mobile application using React Native, seamlessly integrating a dynamic frontend with robust backend functionality. Implemented user authentication, login and registration, an interactive chatbot, a dedicated user dashboard, and a comprehensive admin panel. Demonstrates strong expertise in frontend-backend integration, data management, scalable application architecture, and responsive UI/UX development.",
     image: "images/velmora.png",
-    liveUrl: "https://expo.dev/accounts/anumfatima/projects/ecommerce/builds/2e92c8fb-a866-4de7-b019-b982a0b72686"
+    liveUrl: "https://expo.dev/accounts/anumfatima/projects/ecommerce/builds/0a83410a-8e6e-461d-a113-9aebfc6b0ab6"
 };
 
 const uhClothings = {
@@ -83,7 +83,7 @@ const Projects = () => {
                     );
                     setProjects([
                         { ...uhClothingsEntry, description: uhClothings.description },
-                        velmoraEntry,
+                        { ...velmoraEntry, liveUrl: velmora.liveUrl },
                         ...otherProjects
                     ]);
                 }
